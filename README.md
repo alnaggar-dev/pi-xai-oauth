@@ -100,13 +100,12 @@ Then optionally configure it as default:
 ```
 
 > **⚠️ Important: Local Development vs Published Package**
-> 
-> If you have **both** `npm:pi-xai-oauth` and a local path installed (`pi list` will show both), pi will refuse to load the local version because the tool names conflict.
-> 
-> **Fix:**
+>
+> If you have **both** `npm:pi-xai-oauth` and a local path installed (`pi list` will show both), the local path install takes precedence over the published package.
+>
+> **To clean up dual installs:**
 > ```bash
 > pi remove npm:pi-xai-oauth
-> pi install .
 > ```
 > Then restart pi. The local path should now be the only one listed.
 
@@ -380,11 +379,10 @@ If you have the official Grok CLI installed and authenticated (`~/.grok/auth.jso
 
 ### `pi list` shows both npm package and local path
 
-This is normal during development when you have run `pi install .` alongside the published npm package. The local path takes precedence. To clean up:
+This is normal during development when you have run `pi install .` alongside the published npm package. The local path install takes precedence over the published package. To clean up dual installs:
 
 ```bash
 pi remove npm:pi-xai-oauth
-pi install npm:pi-xai-oauth
 ```
 
 In the pi TUI, the current model is shown in the status bar. You can also check with:
